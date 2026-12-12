@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Maze — The Night Garden</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='4' width='18' height='24' rx='4' fill='%23ffb43c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffe9a8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Maze</h1>
+        <p id="brand-sub">The Night Garden &middot; carry your lantern to the golden gate</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run status">
+      <div class="hud-chip"><span class="hud-label">Level</span><span class="hud-value" id="hud-level">1 / 3</span></div>
+      <div class="hud-chip"><span class="hud-label">Time</span><span class="hud-value" id="hud-time">0:00.0</span></div>
+      <div class="hud-chip"><span class="hud-label">Steps</span><span class="hud-value" id="hud-steps">0</span></div>
+      <div class="hud-chip"><span class="hud-label">Key</span><span class="hud-value" id="hud-key">&mdash;</span></div>
+      <div class="hud-chip"><span class="hud-label">Explored</span><span class="hud-value" id="hud-explored">0%</span></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="780" height="600" aria-label="Maze board"></canvas>
+      <div id="overlay"></div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="map-panel">
+        <h2>Your map <span class="panel-note">fills as you walk</span></h2>
+        <canvas id="minimap" width="300" height="220" aria-label="Explored map"></canvas>
+        <ul id="legend">
+          <li><span class="swatch sw-you"></span>You + lantern</li>
+          <li><span class="swatch sw-gate"></span>Golden gate (exit)</li>
+          <li><span class="swatch sw-key"></span>Brass key</li>
+          <li><span class="swatch sw-door"></span>Locked gate</li>
+          <li><span class="swatch sw-thorn"></span>Thorns (+5s)</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="goal-panel">
+        <h2 id="goal-title">Level 1 &mdash; First Light</h2>
+        <p id="goal-text">Reach the golden gate. Your lantern only lights the paths near you, but every step you take is drawn on your map.</p>
+        <div id="buttons">
+          <button id="btn-restart" type="button">Restart level (R)</button>
+          <button id="btn-new" type="button">New maze (N)</button>
+          <button id="btn-sound" type="button">Sound: on</button>
+        </div>
+        <p id="controls-help">
+          Move: <strong>WASD</strong> / <strong>arrow keys</strong>, or <strong>click</strong> a path to walk there.<br>
+          Wrong turns cost time &mdash; thorns add <strong>+5 seconds</strong>. Beat par for 3 stars.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>3 levels &middot; keys open locked gates &middot; the map remembers every path you walk</span>
+    <span id="foot-par"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

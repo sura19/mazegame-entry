@@ -1,0 +1,107 @@
+/* Lantern Maze — night garden theme. Layout: HUD bar, board + sidebar, footer. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: radial-gradient(1200px 700px at 30% -10%, #1d2a52 0%, #0b1226 55%, #070d1d 100%);
+  color: #e8ecf7;
+  overflow-x: hidden;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 14px 18px 10px; }
+
+/* ---------- top bar / HUD ---------- */
+#topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 10px 16px; border: 1px solid #2c3a66; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(38,52,96,.85), rgba(20,30,60,.85));
+}
+#brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+#brand-lantern {
+  width: 34px; height: 44px; flex: 0 0 auto; border-radius: 8px 8px 10px 10px;
+  background: radial-gradient(circle at 50% 55%, #ffe9a8 0 26%, #ffb43c 45%, #8a5a14 78%, #5c3c0c 100%);
+  box-shadow: 0 0 26px 6px rgba(255,180,60,.55), inset 0 0 0 3px rgba(60,38,8,.8);
+}
+#brand h1 { font-size: 30px; letter-spacing: .5px; color: #ffe9a8; line-height: 1.05; }
+#brand-sub { font-size: 14px; color: #b9c4e4; margin-top: 2px; }
+#hud { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.hud-chip {
+  min-width: 92px; text-align: center; padding: 6px 10px 7px; border-radius: 10px;
+  background: rgba(9,15,34,.75); border: 1px solid #33457c;
+}
+.hud-label { display: block; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #93a5d4; }
+.hud-value { display: block; font-size: 22px; font-weight: 700; color: #fff3cf; font-variant-numeric: tabular-nums; }
+.hud-value.penalty { color: #ff8f7a; }
+
+/* ---------- stage ---------- */
+#stage { display: flex; gap: 16px; margin-top: 16px; align-items: flex-start; }
+#board-wrap {
+  position: relative; flex: 1 1 auto; border-radius: 16px; overflow: hidden;
+  border: 1px solid #2c3a66; background: #0a1122;
+  box-shadow: 0 18px 44px rgba(0,0,0,.5);
+}
+#board { display: block; width: 100%; height: auto; cursor: pointer; }
+#overlay {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(5,9,22,.62); backdrop-filter: blur(2px); text-align: center; padding: 24px;
+}
+#overlay.show { display: flex; }
+.overlay-card {
+  max-width: 560px; padding: 30px 38px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(30,42,80,.97), rgba(15,23,48,.97));
+  border: 1px solid #46579a; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+.overlay-card h2 { font-size: 40px; color: #ffe9a8; margin-bottom: 8px; }
+.overlay-card p { font-size: 17px; line-height: 1.5; color: #d7def3; }
+.overlay-card .big-stats { font-size: 21px; margin: 14px 0 4px; color: #fff3cf; font-weight: 700; }
+.overlay-card .stars { font-size: 44px; letter-spacing: 8px; color: #ffcf4d; text-shadow: 0 0 18px rgba(255,180,60,.7); }
+.overlay-card .stars .dim { color: #3d4a78; text-shadow: none; }
+.overlay-card button {
+  margin-top: 18px; font-size: 18px; font-weight: 700; padding: 12px 30px; border: 0; border-radius: 999px;
+  background: linear-gradient(180deg, #ffd76a, #f5a623); color: #3a2703; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(245,166,35,.45);
+}
+.overlay-card button:hover { filter: brightness(1.07); }
+.overlay-card .hint { margin-top: 12px; font-size: 13px; color: #93a5d4; }
+
+/* ---------- sidebar ---------- */
+#side { width: 336px; flex: 0 0 336px; display: flex; flex-direction: column; gap: 16px; }
+.panel {
+  border: 1px solid #2c3a66; border-radius: 14px; padding: 14px 16px;
+  background: linear-gradient(180deg, rgba(30,42,80,.8), rgba(16,25,52,.8));
+}
+.panel h2 { font-size: 18px; color: #ffe9a8; margin-bottom: 10px; }
+.panel-note { font-size: 12px; font-weight: 400; color: #93a5d4; }
+#minimap { display: block; width: 100%; height: auto; border-radius: 10px; background: #0a1122; border: 1px solid #33457c; }
+#legend { list-style: none; margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; font-size: 13px; color: #c9d3ee; }
+.swatch { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+.sw-you { background: radial-gradient(circle, #fff3cf 0 35%, #ffb43c 70%); box-shadow: 0 0 8px rgba(255,180,60,.8); }
+.sw-gate { background: #ffcf4d; box-shadow: 0 0 8px rgba(255,207,77,.8); }
+.sw-key { background: #e8b64c; border-radius: 50%; }
+.sw-door { background: #b0523c; }
+.sw-thorn { background: #7fae4c; }
+#goal-text { font-size: 15px; line-height: 1.5; color: #d7def3; }
+#buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+#buttons button {
+  font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 999px; cursor: pointer;
+  background: rgba(9,15,34,.8); color: #ffe9a8; border: 1px solid #46579a;
+}
+#buttons button:hover { background: rgba(38,52,96,.9); }
+#controls-help { font-size: 13.5px; line-height: 1.55; color: #aebadd; }
+#controls-help strong { color: #ffe9a8; }
+
+/* ---------- footer ---------- */
+#footbar {
+  display: flex; justify-content: space-between; gap: 16px; margin-top: 14px;
+  font-size: 13px; color: #7f90c2; padding: 0 4px;
+}
+
+/* ---------- small screens: stack, never overflow ---------- */
+@media (max-width: 900px) {
+  #topbar { flex-direction: column; align-items: stretch; }
+  #hud { justify-content: flex-start; }
+  .hud-chip { min-width: 76px; flex: 1; }
+  #stage { flex-direction: column; }
+  #side { width: 100%; flex: none; }
+  #brand h1 { font-size: 24px; }
+  .overlay-card h2 { font-size: 30px; }
+}
